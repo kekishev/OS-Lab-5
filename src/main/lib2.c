@@ -4,29 +4,26 @@
 #include "contracts.h"
 
 float SinIntegral(float A, float B, float e) {
-    if (A > B) {
-        return -SinIntegral(B, A, e);
-    }
-
     long long steps = (long long) ceil(((double) B - A) / e);
     double sum = 0.0;
 
     for (long long i = 0; i < steps; i++) {
-        double left = A + i * (double) e;
-        double right = fmin(left + e, B);
-        sum += (sin(left) + sin(right)) / 2.0 * (right - left);
+        double x_left = A + i * (double) e;
+        double x_right = fmin(x_left + e, B);
+        double h = (sin(x_left) + sin(x_right)) / 2.0;
+        sum += h * (x_right - x_left);
     }
 
     return (float) sum;
 }
 
 float Pi(int K) {
-    double product = 1.0;
+    double half_pi = 1.0;
 
     for (long long n = 1; n <= K; n++) {
-        double square = 4.0 * (double) n * (double) n;
-        product *= square / (square - 1.0);
+        double member_of_expression = 4.0 * (double) n * (double) n;
+        half_pi *= member_of_expression / (member_of_expression - 1.0);
     }
 
-    return (float) (2.0 * product);
+    return (float) (2.0 * half_pi);
 }
